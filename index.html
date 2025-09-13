@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container vh-100 text-center d-flex justify-content-center align-items-center">
+        <div class="interface border border-primary p-3" style="box-sizing: border-box; box-shadow: 0px 2px 8px; border-radius: 20px;">
+            <h2>Age Calculator</h2>
+            <p><mark>You can show your age here easily</mark></p>
+            <form onsubmit="agecalculate(event)">
+                <div class="input-group">
+                    <span class="input-group-text">Enter your birthdate here</span>
+                    <input type="date" class="form-control" id="dob">
+                </div>
+                <button class="btn btn-outline-primary mt-2 w-100" type="submit">Show</button>
+                <h5 class="mt-2" style="color: green;" id="output"></h5>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function agecalculate(e){
+            e.preventDefault();
+            let dob=document.getElementById("dob").value;
+            let output=document.getElementById("output");
+
+            if(!dob){
+                output.innerHTML="Please enter your birthdate.";
+                return;
+            }
+
+            let today=new Date();
+            let birthdate=new Date(dob);
+
+            let year=today.getFullYear()-birthdate.getFullYear();
+            let month=today.getMonth()-birthdate.getMonth();
+            let day=today.getDate()-birthdate.getDate();
+
+            // দিন ঠিক করা
+            if (day < 0) {
+                month--;
+                day += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+
+            // মাস ঠিক করা
+            if (month < 0) {
+                year--;
+                month += 12;
+            }
+
+            // জন্মদিন চেক
+            if (today.getDate() === birthdate.getDate() && today.getMonth() === birthdate.getMonth()) {
+                output.innerHTML = `🎉 Happy Birthday! You are now <b>${year}</b> years old! 🎂`;
+            } else {
+                output.innerHTML = `Your Age is <b>${year} years ${month} months ${day} days</b>.`;
+            }
+        }
+    </script>
+</body>
+</html>
